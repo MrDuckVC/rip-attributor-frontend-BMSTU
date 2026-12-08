@@ -533,7 +533,9 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 .form-page .form-control, .form-page .form-text { margin-bottom: 18px; }
 .form-page .btn { border-radius: 24px; font-size: 14px; }
 .form-page .btn-primary { background: var(--color-blue); border-color: var(--color-blue); }
-.form-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.form-actions { display: flex; justify-content: center; }
+.draft-previews { display: flex; justify-content: center; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.draft-previews .draft-preview { display: block; min-width: 0; }
 .draft-name { font-weight: 700; font-size: 16px; }
 .draft-preview { width: 112px; height: 140px; object-fit: cover; border-radius: 16px; }
 .media-caption, .data-source, .feed-data-source { font-size: 11px; color: var(--color-gray); }

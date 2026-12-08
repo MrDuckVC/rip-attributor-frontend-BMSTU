@@ -15,7 +15,7 @@ test('real Go/PostgreSQL/Redis/S3: upload, publish, like, signed proxy, F5, dele
   await page.getByLabel('Изображение', { exact: true }).setInputFiles('public/media/puskin.png')
   await page.getByLabel('Вертикальное видео', { exact: true }).setInputFiles('public/media/puskin.mp4')
   await page.getByLabel('Название корпуса', { exact: true }).fill(`Пушкин, ${login}`)
-  await page.getByRole('button', { name: 'Создать черновик' }).click()
+  await page.getByRole('button', { name: 'Далее', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Опубликовать' })).toBeVisible()
   const image = page.getByRole('img', { name: `Пушкин, ${login}` })
   await expect(image).toHaveAttribute('src', /^\/s3\/corpora\/.+X-Amz-Signature=/)
