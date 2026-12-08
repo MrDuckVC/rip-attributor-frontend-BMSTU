@@ -4,7 +4,7 @@ import { Navigate, useNavigate } from 'react-router-dom'
 import { CorpusImagePreview } from '../components/CorpusImagePreview'
 import { CorpusImage } from '../components/CorpusImage'
 import { useAppDispatch, useAppSelector, useAppStore } from '../store/hooks'
-import { createCorpusDraft, deleteCorpusDraft, loadCorpusDraft, publishCorpusDraft, setCorpusPublication } from '../store/corpusDraftSlice'
+import { createCorpusDraft, loadCorpusDraft, publishCorpusDraft, setCorpusPublication } from '../store/corpusDraftSlice'
 
 export function AddCorpusPage() {
   const dispatch = useAppDispatch()
@@ -45,7 +45,7 @@ export function AddCorpusPage() {
         <Form.Group controlId="corpus-description"><Form.Label>Описание</Form.Label><Form.Control as="textarea" required rows={3} value={publication.description} onChange={event => dispatch(setCorpusPublication({ description: event.target.value }))} /></Form.Group>
         <Form.Group controlId="corpus-word-count"><Form.Label>Количество слов</Form.Label><Form.Control type="number" required min={0} max={2147483647} step={1} value={publication.word_count} onChange={event => dispatch(setCorpusPublication({ word_count: Number(event.target.value) }))} /></Form.Group>
         <Form.Group controlId="corpus-prep-percent"><Form.Label>Процент предлогов</Form.Label><Form.Control type="number" required min={0} max={100} step="any" value={publication.prep_percent} onChange={event => dispatch(setCorpusPublication({ prep_percent: Number(event.target.value) }))} /></Form.Group>
-        <div className="form-actions"><Button type="submit" disabled={!publication.description.trim()}>Опубликовать</Button><Button variant="outline-danger" onClick={() => dispatch(deleteCorpusDraft(corpus.id))}>Удалить черновик</Button></div>
+        <Button type="submit" disabled={!publication.description.trim()}>Опубликовать</Button>
       </Form>
     </>}
   </main>

@@ -113,6 +113,7 @@ describe('author screens', () => {
     vi.mocked(corpusApi.corpora.getCorpusFeed).mockResolvedValue(response(CORPORA_MOCK[0]))
     open('/corpora/add', store)
     await screen.findByRole('button', { name: 'Опубликовать' })
+    expect(screen.queryByRole('button', { name: 'Удалить черновик' })).not.toBeInTheDocument()
     await user.type(screen.getByLabelText('Описание'), 'Лирика автора')
     fireEvent.change(screen.getByLabelText('Количество слов'), { target: { value: '5000' } })
     fireEvent.change(screen.getByLabelText('Процент предлогов'), { target: { value: '8.5' } })
