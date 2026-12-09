@@ -1,2 +1,2 @@
-export const DEFAULT_IMAGE = '/media/puskin.png'
-export const DEFAULT_VIDEO = '/media/puskin.mp4'
+export const DEFAULT_IMAGE = `${import.meta.env.BASE_URL}media/puskin.png`
+export const DEFAULT_VIDEO = `${import.meta.env.BASE_URL}media/puskin.mp4`
