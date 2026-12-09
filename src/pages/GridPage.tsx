@@ -44,9 +44,11 @@ export function GridPage() {
       {!busy && !error && items.length === 0 && <p className="empty-result" role="status">Корпусы не найдены</p>}
     </div>
     <nav className="corpora-pagination" aria-label="Страницы корпусов">
+      {page > 2 && <Link to={pageHref(1)}>Первая</Link>}
       {page > 1 && <Link to={pageHref(page - 1)}>Назад</Link>}
       <span>Страница {page} из {pageCount}</span>
       {page < pageCount && <Link to={pageHref(page + 1)}>Далее</Link>}
+      {page + 1 < pageCount && <Link to={pageHref(pageCount)}>Последняя</Link>}
     </nav>
   </main>
 }
