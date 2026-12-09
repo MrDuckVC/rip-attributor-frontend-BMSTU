@@ -35,7 +35,7 @@ export function GridPage() {
   }, [busy, error, source, page, pageCount, minimum, setParams])
   const catalogSearch = `?query=${minimum}&page=${requestedPage}`
   const pageHref = (target: number) => `/corpora?query=${minimum}&page=${target}`
-  return <main className="grid-page" aria-label="Плитка корпусов">
+  return <main className={isNative ? "grid-page grid-page--native" : "grid-page"} aria-label="Плитка корпусов">
     <CorpusFilter value={value} onChange={value => dispatch(setCorpusMinimum(value))} onSubmit={() => {
       if (minimum === value && requestedPage === 1) dispatch(loadCorpora())
       else setParams({ query: String(value), page: '1' })
