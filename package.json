@@ -13,10 +13,13 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "generate-api": "node scripts/generate-api.mjs"
+    "generate-api": "node scripts/generate-api.mjs",
+    "build:tauri": "tsc -b && vite build --mode tauri",
+    "tauri": "tauri"
   },
   "dependencies": {
     "@fontsource/jetbrains-mono": "^5.2.8",
+    "@huggingface/transformers": "^3.8.1",
     "@reduxjs/toolkit": "^2.14.0",
     "axios": "^1.21.0",
     "bootstrap": "^5.3.8",
@@ -29,6 +32,7 @@
   "devDependencies": {
     "@eslint/js": "^9.39.0",
     "@playwright/test": "^1.56.1",
+    "@tauri-apps/cli": "^2.9.6",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",
     "@testing-library/user-event": "^14.6.1",

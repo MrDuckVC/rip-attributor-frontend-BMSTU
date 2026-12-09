@@ -1,3 +1,4 @@
+import { isNative } from '../native'
 import { useEffect, useState } from 'react'
 import { Button } from 'react-bootstrap'
 import { Link, useNavigate, useParams } from 'react-router-dom'
@@ -46,7 +47,7 @@ export function FeedPage({ catalogSearch }: { catalogSearch: string }) {
       </div>
       <div className="sidebar-item"><div className="circle-btn"><span className="inner-text">СЛОВ</span></div><span className="sidebar-text">{corpus.word_count}</span></div>
       <div className="sidebar-item"><div className="circle-btn"><span className="inner-text">ПРЕД</span></div><span className="sidebar-text">{corpus.prep_percent ?? '—'}{corpus.prep_percent === null ? '' : '%'}</span></div>
-      <Button className="sidebar-item next-corpus" onClick={next} aria-label="Следующий корпус" title="Следующий корпус"><span className="circle-btn"><Icon name="next" /></span></Button>
+      {!isNative && <Button className="sidebar-item next-corpus" onClick={next} aria-label="Следующий корпус" title="Следующий корпус"><span className="circle-btn"><Icon name="next" /></span></Button>}
     </div>
   </main>
 }

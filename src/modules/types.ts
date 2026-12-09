@@ -3,6 +3,7 @@ export interface Corpus {
   id: number
   name: string
   description: string
+  description_en?: string
   word_count: number
   prep_percent: number | null
   image_url: string

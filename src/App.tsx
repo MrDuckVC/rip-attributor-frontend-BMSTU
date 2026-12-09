@@ -1,3 +1,4 @@
+import { isNative } from './native'
 import { useEffect } from 'react'
 import { Alert, Button, Spinner } from 'react-bootstrap'
 import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom'
@@ -23,17 +24,17 @@ export default function App() {
       <header className="header"><Link to={`/corpora${catalogSearch}`} className="logo">Атрибутор</Link>{login && <span className="author-login" title={login}>{login}</span>}</header>
       <Routes>
         <Route path="/corpora" element={<GridPage />} />
-        <Route path="/corpora/add" element={<AddCorpusPage />} />
+        {!isNative && <Route path="/corpora/add" element={<AddCorpusPage />} />}
         <Route path="/corpora/feed" element={<FeedPage catalogSearch={catalogSearch} />} />
         <Route path="/corpora/:id" element={<FeedPage catalogSearch={catalogSearch} />} />
-        <Route path="/login" element={<LoginPage />} />
+        {!isNative && <Route path="/login" element={<LoginPage />} />}
         <Route path="*" element={<Navigate to="/corpora" replace />} />
       </Routes>
       {(error || (authorError && location.pathname !== '/login')) && <Alert variant="danger" className="request-error" role="alert">
         {error || authorError}
         {error && <Button variant="link" onClick={() => { dispatch(clearCorpusError()); if (location.pathname === '/corpora') dispatch(loadCorpora()) }}>Понятно{location.pathname === '/corpora' ? ' / Повторить' : ''}</Button>}
       </Alert>}
-      <TabBar catalogSearch={catalogSearch} />
+      {!isNative && <TabBar catalogSearch={catalogSearch} />}
     </fieldset>
     {busy && <div className="loading-overlay" role="status" aria-label="Загрузка"><Spinner animation="border" /><span>Загрузка…</span></div>}
   </div>

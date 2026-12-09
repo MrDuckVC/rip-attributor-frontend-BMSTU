@@ -1,3 +1,4 @@
+import { isNative, serverOrigin } from '../native'
 import axios from 'axios'
 
 export const TOKEN_KEY = 'attributor.access_token'
@@ -8,13 +9,13 @@ export function mediaURL(value: string): string {
   try {
     const url = new URL(value)
     const minio = new URL(import.meta.env.VITE_MINIO_PUBLIC_URL || 'http://localhost:9000')
-    if (url.origin === minio.origin) return `/s3${url.pathname}${url.search}`
+    if (url.origin === minio.origin) return `${serverOrigin}/s3${url.pathname}${url.search}`
   } catch { /* Empty/relative legacy fields retain the local media fallback. */ }
   return value
 }
 
 export function canUseGuestMock(error: unknown, authenticated: boolean): boolean {
-  return !authenticated && axios.isAxiosError(error) && !axios.isCancel(error)
+  return !isNative && !authenticated && axios.isAxiosError(error) && !axios.isCancel(error)
     && error.code !== 'ERR_CANCELED'
     && (!error.response || [500, 502, 503, 504].includes(error.response.status))
 }

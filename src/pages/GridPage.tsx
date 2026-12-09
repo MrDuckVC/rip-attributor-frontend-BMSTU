@@ -1,3 +1,5 @@
+import { isNative } from '../native'
+import { CorpusImageSearch } from '../imageSearch/CorpusImageSearch'
 import { useEffect, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { CorpusCard } from '../components/CorpusCard'
@@ -39,10 +41,12 @@ export function GridPage() {
       else setParams({ query: String(value), page: '1' })
     }} />
     {source === 'mock' && <p className="data-source" role="status">Сервис недоступен · демонстрационные данные</p>}
-    <div className="authors-grid-container">
+    {isNative ? <CorpusImageSearch key={JSON.stringify([catalogSearch, items.map(item => [item.id, item.description_en])])}
+      items={items} catalogSearch={catalogSearch} /> : <div className="authors-grid-container">
       {items.map(corpus => <CorpusCard key={corpus.id} corpus={corpus} catalogSearch={catalogSearch} />)}
       {!busy && !error && items.length === 0 && <p className="empty-result" role="status">Корпусы не найдены</p>}
-    </div>
+    </div>}
+    {isNative && !busy && !error && !items.length && <p role="status">Корпусы не найдены</p>}
     <nav className="corpora-pagination" aria-label="Страницы корпусов">
       {page > 2 && <Link to={pageHref(1)}>Первая</Link>}
       {page > 1 && <Link to={pageHref(page - 1)}>Назад</Link>}

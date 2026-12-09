@@ -14,6 +14,7 @@ export interface DtoCorpus {
   date_create?: string;
   date_finish?: string;
   description?: string;
+  description_en?: string;
   id?: number;
   image_url?: string;
   is_liked?: number;
