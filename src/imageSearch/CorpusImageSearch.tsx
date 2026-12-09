@@ -6,9 +6,9 @@ import { useAppDispatch, useAppStore } from '../store/hooks'
 import { rememberCorpusEmbeddings, type CorpusEmbedding } from './cache'
 import { cosineSimilarity, searchEmbeddings } from './search'
 
-// Configurable for calibration against the demonstration images.
-const threshold = Number(import.meta.env.VITE_CORPUS_SEARCH_THRESHOLD || '0.1')
-const topK = 3
+// The demo images use a threshold of 0.515 on cosine similarity scaled to [0, 1].
+const threshold = Number(import.meta.env.VITE_CORPUS_SEARCH_THRESHOLD || '0.515')
+const topK = 2
 
 export function CorpusImageSearch({ items, catalogSearch }: { items: Corpus[]; catalogSearch: string }) {
   const [results, setResults] = useState<Corpus[] | null>(null)
@@ -31,7 +31,7 @@ export function CorpusImageSearch({ items, catalogSearch }: { items: Corpus[]; c
       const { image, texts: computed } = await searchEmbeddings({ file, texts })
       dispatch(rememberCorpusEmbeddings(computed))
       const embeddings: Record<number, CorpusEmbedding> = { ...cache, ...Object.fromEntries(computed.map(entry => [entry.id, entry])) }
-      const scores = new Map(searchable.map(item => [item.id, cosineSimilarity(image, embeddings[item.id].vector)]))
+      const scores = new Map(searchable.map(item => [item.id, (1 + cosineSimilarity(image, embeddings[item.id].vector)) / 2]))
       setResults(items
         .filter(item => (scores.get(item.id) ?? -1) >= threshold)
         .sort((a, b) => scores.get(b.id)! - scores.get(a.id)!)
