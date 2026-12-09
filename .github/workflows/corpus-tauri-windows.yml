@@ -12,7 +12,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 30
     env:
-      VITE_TAURI_SERVER_ORIGIN: http://192.168.0.118:3000
+      VITE_TAURI_SERVER_ORIGIN: http://172.22.209.252:3000
       CARGO_TERM_COLOR: always
     steps:
       - uses: actions/checkout@v4
