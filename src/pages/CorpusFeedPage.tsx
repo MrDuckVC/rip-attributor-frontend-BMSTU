@@ -7,7 +7,7 @@ import { Icon } from '../components/Icons'
 import { useAppDispatch, useAppSelector, useAppStore } from '../store/hooks'
 import { likeCorpus, loadCorpusFeed } from '../store/corporaSlice'
 
-export function FeedPage({ catalogSearch }: { catalogSearch: string }) {
+export function CorpusFeedPage({ catalogSearch }: { catalogSearch: string }) {
   const { id } = useParams()
   const dispatch = useAppDispatch()
   const store = useAppStore()

@@ -8,7 +8,7 @@ import { PAGE_SIZE, readCatalogParams } from '../modules/corpora'
 import { selectBusy, useAppDispatch, useAppSelector } from '../store/hooks'
 import { loadCorpora, setCorpusMinimum, syncCorpusCatalog } from '../store/corporaSlice'
 
-export function GridPage() {
+export function CorpusCatalogPage() {
   const [params, setParams] = useSearchParams()
   const { minimum, page: requestedPage } = readCatalogParams(params)
   const dispatch = useAppDispatch()
